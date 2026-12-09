@@ -1,1 +1,50 @@
+name: Build Unsigned IPA
 
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build App and Widget Extension
+        run: |
+          xcodebuild \
+            -project PeatsCompanion.xcodeproj \
+            -scheme PeatsCompanion \
+            -sdk iphoneos \
+            -configuration Release \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            SYMROOT=$PWD/build \
+            build
+
+      - name: Package Unsigned IPA
+        run: |
+          mkdir -p Payload
+          APP_PATH=$(find build/Release-iphoneos -name "PeatsCompanion.app" -type d | head -n 1)
+          test -n "$APP_PATH"
+          cp -R "$APP_PATH" Payload/
+          zip -qry PeatsCompanion.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PeatsCompanion-IPA
+          path: PeatsCompanion.ipa
