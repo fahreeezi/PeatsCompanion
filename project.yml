@@ -2,13 +2,12 @@ name: PeatsCompanion
 options:
   bundleIdPrefix: com.alvito.peatscompanion
   deploymentTarget:
-    iOS: "18.0"
+    iOS: "17.0"
 
 settings:
   base:
     SWIFT_VERSION: "5.9"
     DEVELOPMENT_TEAM: ""
-    GENERATE_INFOPLIST_FILE: YES
 
 targets:
   PeatsCompanion:
@@ -18,6 +17,7 @@ targets:
       - path: PeatsCompanion
       - path: Shared
     info:
+      path: PeatsCompanion/Info.plist
       properties:
         CFBundleDisplayName: PeatsCompanion
         UILaunchScreen: {}
@@ -30,6 +30,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.alvito.peatscompanion.app
+        INFOPLIST_FILE: PeatsCompanion/Info.plist
 
   PeatsWidget:
     type: app-extension
@@ -38,6 +39,7 @@ targets:
       - path: PeatsWidget
       - path: Shared
     info:
+      path: PeatsWidget/Info.plist
       properties:
         CFBundleDisplayName: Peats Battery
         NSExtension:
@@ -45,3 +47,4 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.alvito.peatscompanion.widget
+        INFOPLIST_FILE: PeatsWidget/Info.plist
